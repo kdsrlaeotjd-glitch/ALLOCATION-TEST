@@ -305,7 +305,7 @@ elif file_order:
                 pri_stock = temp_s if base_pri == '서산' else temp_y
                 sec_stock = temp_y if base_pri == '서산' else temp_s
                 
-                if all(pri_stock.get(it['제품코드'], 0) >= it['수량'] for it in items):
+                if all(pri_stock.get(pc, 0) >= q for pc, q in reqs.items()):
                     for it in items:
                         pc, q, idx = it['제품코드'], it['수량'], it['_orig_idx']
                         pri_stock[pc] = pri_stock.get(pc, 0) - q
@@ -313,7 +313,7 @@ elif file_order:
                     if pri_name == '서산': current_file_seosan_alloc += 1
                     continue
                     
-                if all(sec_stock.get(it['제품코드'], 0) >= it['수량'] for it in items):
+                if all(sec_stock.get(pc, 0) >= q for pc, q in reqs.items()):
                     for it in items:
                         pc, q, idx = it['제품코드'], it['수량'], it['_orig_idx']
                         sec_stock[pc] = sec_stock.get(pc, 0) - q
