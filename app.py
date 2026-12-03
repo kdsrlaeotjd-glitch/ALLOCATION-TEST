@@ -89,6 +89,7 @@ def clean_product_code(series):
         if val_str == "" or val_str.lower() == "nan": return ""
         if len(val_str) == 8 and val_str not in ALLOWED_8DIGIT_CODES and val_str[-1] == '0': return val_str[:-1]
         elif len(val_str) == 6 and val_str[-1] == '0': return val_str[:-1]
+        elif len(val_str) == 9 and val_str[-1] == '0': return val_str[:-1]
         return val_str
     return s.apply(remove_fake_zero)
 
